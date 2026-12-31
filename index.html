@@ -1,1 +1,834 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080910">
+<title>Deal With Us | Ibrahim</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #080910;
+  --card: #121420;
+  --silver: #c8c9d5;
+  --muted: #9293a4;
+  --white: #f5f3f7;
+  --line: rgba(255,255,255,.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 15% 20%, #292a451f, transparent 35%),
+    radial-gradient(circle at 85% 75%, #42415a20, transparent 35%);
+}
+
+button { font-family: inherit; }
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  opacity: .5;
+  animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .15; }
+  to { opacity: .85; }
+}
+
+section {
+  min-height: 100vh;
+  padding: 110px 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero {
+  text-align: center;
+  align-items: center;
+  min-height: 100svh;
+}
+
+.eyebrow {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+h1, h2, h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+}
+
+.hero h1 {
+  font-size: clamp(55px, 12vw, 115px);
+  letter-spacing: 5px;
+  line-height: .95;
+}
+
+.hero h1 span { color: #999caf; }
+
+.hero-sub {
+  max-width: 420px;
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 13px;
+  margin: 28px 0 38px;
+}
+
+.btn {
+  border: 1px solid #77798d;
+  color: var(--white);
+  padding: 15px 30px;
+  background: transparent;
+  letter-spacing: 2px;
+  font-size: 10px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: #e0e0ea;
+  color: #10111a;
+}
+
+.section-label {
+  color: #999caf;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-bottom: 18px;
+}
+
+.section-title {
+  font-size: clamp(43px, 8vw, 75px);
+  line-height: 1;
+  margin-bottom: 25px;
+}
+
+.section-desc {
+  max-width: 560px;
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 14px;
+  margin-bottom: 45px;
+}
+
+.note-box {
+  max-width: 650px;
+  padding: 45px;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg,#171925,#0d0e16);
+  line-height: 2;
+  color: #c9cad5;
+  font-size: 14px;
+}
+
+.note-box p + p { margin-top: 20px; }
+
+.signature {
+  margin-top: 30px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  color: white;
+}
+
+.song-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.song-card {
+  padding: 28px 23px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  transition: .3s;
+  cursor: pointer;
+}
+
+.song-card:hover {
+  transform: translateY(-5px);
+  border-color: #85869c;
+}
+
+.song-number {
+  font-size: 10px;
+  color: #9698ad;
+  letter-spacing: 3px;
+  margin-bottom: 30px;
+}
+
+.song-card h3 {
+  font-size: 29px;
+  margin-bottom: 7px;
+}
+
+.artist {
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 22px;
+}
+
+.song-card p {
+  color: #b7b8c5;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.open-text {
+  display: inline-block;
+  margin-top: 22px;
+  font-size: 10px;
+  color: #d4d4e2;
+  letter-spacing: 2px;
+}
+
+.extra-songs {
+  margin-top: 55px;
+  border-top: 1px solid var(--line);
+  padding-top: 30px;
+}
+
+.extra-songs h3 {
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.extra-list {
+  color: var(--muted);
+  line-height: 2.3;
+  font-size: 13px;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.88);
+  z-index: 20;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.active { display: flex; }
+
+.modal-content {
+  background: #141622;
+  border: 1px solid #505165;
+  padding: 40px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+  animation: appear .4s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.close {
+  position: absolute;
+  top: 15px;
+  right: 18px;
+  color: white;
+  background: none;
+  border: none;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.modal-content h2 {
+  font-size: 43px;
+  margin: 15px 0;
+}
+
+.modal-content p {
+  color: #c0c1ce;
+  font-size: 14px;
+  line-height: 2;
+  margin-top: 18px;
+}
+
+.modal-content .lyric {
+  font-family: 'Cormorant Garamond', serif;
+  color: #e1e1eb;
+  font-size: 23px;
+  line-height: 1.5;
+  border-left: 1px solid #9698ad;
+  padding-left: 18px;
+  margin-top: 25px;
+}
+
+.modal-link {
+  display: inline-block;
+  color: #e0e0eb;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-top: 25px;
+  text-decoration: underline;
+}
+
+.promise-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 16px;
+  margin: 20px 0 40px;
+}
+
+.promise-card {
+  padding: 25px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.promise-card h3 {
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.promise-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.final-box {
+  border: 1px solid var(--line);
+  padding: 40px;
+  background: linear-gradient(140deg,#191b2b,#0c0d14);
+  max-width: 750px;
+}
+
+.final-box p {
+  color: #c5c6d2;
+  line-height: 2;
+  font-size: 14px;
+  margin-top: 18px;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 15px;
+  color: #77798a;
+  font-size: 10px;
+  letter-spacing: 3px;
+  border-top: 1px solid var(--line);
+}
+
+.fade {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.fade.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width:750px) {
+  section { padding: 90px 7%; }
+  .song-grid { grid-template-columns: repeat(2,1fr); }
+  .promise-grid { grid-template-columns: 1fr; }
+  .note-box, .final-box { padding: 27px; }
+}
+
+@media(max-width:430px) {
+  .song-grid { grid-template-columns: 1fr; }
+  .modal-content { padding: 30px 23px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<!-- INTRO -->
+
+<section class="hero" id="home">
+  <div class="eyebrow">A little universe made for you</div>
+  <h1>DEAL<br><span>WITH US</span></h1>
+
+  <p class="hero-sub">
+    Nine months, countless memories, a few difficult chapters
+    and a little something I wanted you to have.
+  </p>
+
+  <button class="btn" onclick="goTo('note')">
+    Enter your little universe
+  </button>
+</section>
+
+<!-- STEP 1 -->
+
+<section id="note">
+  <div class="fade">
+    <div class="section-label">01 / A PERSONAL NOTE</div>
+    <h2 class="section-title">A little note<br>for Ibrahim.</h2>
+
+    <div class="note-box">
+      <p>
+        Before you explore anything, I want you to know
+        that this little space was made with you in mind.
+      </p>
+
+      <p>
+        Every page holds something I wanted you to know.
+        Every song carries a little meaning, and every
+        word is meant to remind you of how much beauty
+        I see in you.
+      </p>
+
+      <p>
+        This isn't about making everything look perfect.
+        It's simply about putting into words some things
+        I don't always manage to express properly.
+      </p>
+
+      <p>
+        So take your time, explore every little chapter
+        and remember that this is yours.
+      </p>
+
+      <div class="signature">For you, Ibrahim.</div>
+    </div>
+
+    <br><br>
+    <button class="btn" onclick="goTo('journey')">
+      Begin our journey
+    </button>
+  </div>
+</section>
+
+<!-- STEP 2 -->
+
+<section id="journey">
+  <div class="fade">
+    <div class="section-label">02 / OUR MUSICAL TIMELINE</div>
+
+    <h2 class="section-title">Nine months.<br>Nine songs.</h2>
+
+    <p class="section-desc">
+      Some songs are just songs until someone gives
+      them a meaning. These are little musical
+      dedications, chosen from the songs you love.
+      Each one has something I want you to know.
+    </p>
+
+    <div class="song-grid" id="songGrid"></div>
+
+    <div class="extra-songs">
+      <h3>And a few more of your favourites...</h3>
+      <div class="extra-list">
+        Beautiful · Jitne Bhi Zakhm · Alfaaz · Tu Hai Kahan ·
+        Summertime Sadness
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 3 -->
+
+<section id="growth">
+  <div class="fade">
+    <div class="section-label">03 / THE CHAPTER WE LEARNED FROM</div>
+
+    <h2 class="section-title">What we survived<br>in 2026.</h2>
+
+    <p class="section-desc">
+      Not every chapter was easy. There were
+      misunderstandings, arguments, mistakes and
+      moments when things could have been handled better.
+      I don't want to pretend otherwise.
+    </p>
+
+    <div class="note-box">
+      <p>
+        I know there were times when my reactions,
+        assumptions or inability to communicate properly
+        made things harder than they needed to be.
+      </p>
+
+      <p>
+        I don't want to make excuses for the things
+        I could have handled differently. I want to
+        acknowledge them and actually work on them.
+      </p>
+
+      <p>
+        You deserve communication instead of assumptions,
+        understanding instead of unnecessary arguments,
+        and actions that match the things I say.
+      </p>
+    </div>
+
+    <br><br>
+
+    <h2 class="section-title" style="font-size:45px">
+      Things I want to work on.
+    </h2>
+
+    <div class="promise-grid">
+
+      <div class="promise-card">
+        <h3>01. Communication</h3>
+        <p>
+          I want to express what I feel clearly instead
+          of expecting you to understand everything
+          without me explaining it.
+        </p>
+      </div>
+
+      <div class="promise-card">
+        <h3>02. Understanding</h3>
+        <p>
+          I want to listen properly, understand your
+          perspective and avoid jumping to conclusions.
+        </p>
+      </div>
+
+      <div class="promise-card">
+        <h3>03. Reactions</h3>
+        <p>
+          I want to handle difficult conversations
+          more calmly instead of letting temporary
+          emotions decide my responses.
+        </p>
+      </div>
+
+      <div class="promise-card">
+        <h3>04. Consistency</h3>
+        <p>
+          I want my improvement to be visible through
+          my actions, not just through promises
+          made during emotional moments.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="final-box">
+      <div class="section-label">A PROMISE</div>
+
+      <h2 style="font-size:43px">
+        I want to do better.
+      </h2>
+
+      <p>
+        I won't promise to become a perfect person,
+        because that's not realistic. But I can promise
+        to take responsibility for my mistakes,
+        keep learning and make genuine efforts
+        to become a better partner.
+      </p>
+
+      <p>
+        I don't want us to keep having the same
+        conversations because of the same mistakes.
+        I want us to grow, individually and together.
+      </p>
+
+      <p>
+        And most importantly, I want you to see
+        the change in the way I treat you.
+      </p>
+
+      <div class="signature">With sincerity.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- STEP 4 -->
+
+<section id="future">
+  <div class="fade">
+    <div class="section-label">04 / THE NEXT CHAPTER</div>
+
+    <h2 class="section-title">
+      Let's make it<br>to 2027.
+    </h2>
+
+    <p class="section-desc">
+      We made it through 2026. Now there's another
+      year waiting for us, with new memories,
+      new experiences and new things to learn.
+    </p>
+
+    <div class="final-box">
+
+      <div class="section-label">2026 → 2027</div>
+
+      <h2 style="font-size:45px">
+        Another year, another chapter.
+      </h2>
+
+      <p>
+        Thank you for being part of my 2026.
+        For the laughter, the conversations,
+        the memories and even the moments
+        that taught us something.
+      </p>
+
+      <p>
+        I hope 2027 brings you happiness,
+        success, peace and all the beautiful
+        things you deserve.
+      </p>
+
+      <p>
+        I hope we learn to understand each other
+        better, communicate more openly and
+        create memories worth looking back on.
+      </p>
+
+      <p>
+        I don't expect a perfect year.
+        I just hope we make it a meaningful one.
+      </p>
+
+      <div class="signature">
+        Happy New Year, Ibrahim.
+      </div>
+
+    </div>
+
+    <br><br>
+
+    <h2 style="font-size:38px">
+      Here's to more of us.
+    </h2>
+
+    <p class="section-desc" style="margin-top:15px">
+      One more year. More understanding.
+      More memories. More growth.
+    </p>
+
+    <button class="btn" onclick="goTo('home')">
+      Back to the beginning
+    </button>
+
+  </div>
+</section>
+
+<footer>
+  MADE WITH MEANING · 2026 — 2027
+</footer>
+
+<!-- SONG DETAIL POPUP -->
+
+<div class="modal" id="songModal">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal()">×</button>
+    <div class="section-label" id="modalMonth"></div>
+    <h2 id="modalTitle"></h2>
+    <div class="artist" id="modalArtist"></div>
+
+    <div class="lyric" id="modalLine"></div>
+
+    <p id="modalText"></p>
+
+    <a id="modalLink" class="modal-link"
+       target="_blank" rel="noopener">
+       FIND THIS SONG
+    </a>
+  </div>
+</div>
+
+<script>
+
+// STARS
+
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 90; i++) {
+  const star = document.createElement("div");
+  star.className = "star";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.animationDelay = Math.random() * 4 + "s";
+  stars.appendChild(star);
+}
+
+// NINE MONTHS / NINE SONGS
+// You can edit every dedication below.
+
+const songs = [
+  {
+    month: "MONTH 01",
+    title: "Afsaney",
+    artist: "Young Stunners",
+    line: "Some stories become special because of the person we associate with them.",
+    text: "There's something about you that makes ordinary moments memorable. Your personality, your little habits and the way you carry yourself make you someone worth appreciating. This song is my first little dedication to you.",
+  },
+  {
+    month: "MONTH 02",
+    title: "Love",
+    artist: "Lana Del Rey",
+    line: "A little reminder that there's beauty in simply being yourself.",
+    text: "I hope you never underestimate how wonderful you can be without even trying. There's something genuinely beautiful about your existence, your individuality and the little details that make you who you are.",
+  },
+  {
+    month: "MONTH 03",
+    title: "Salvatore",
+    artist: "Lana Del Rey",
+    line: "For the charm that words don't always manage to explain.",
+    text: "You have your own kind of charm. Sometimes it's in the way you speak, sometimes in your expressions and sometimes in the smallest things you probably don't even notice. I notice them.",
+  },
+  {
+    month: "MONTH 04",
+    title: "Diet Mountain Dew",
+    artist: "Lana Del Rey",
+    line: "A little chaos, a little excitement, a lot of personality.",
+    text: "You are not someone who needs to become somebody else to be interesting. Your humour, your energy and your individuality already make you memorable.",
+  },
+  {
+    month: "MONTH 05",
+    title: "Wildflower",
+    artist: "Billie Eilish",
+    line: "Beautiful things don't always need to announce themselves.",
+    text: "I hope you recognise the beautiful qualities you carry. Your strengths, your individuality and even the parts of yourself you rarely talk about deserve appreciation.",
+  },
+  {
+    month: "MONTH 06",
+    title: "Jhol",
+    artist: "Maanu & Annural Khalid",
+    line: "For the feelings that sometimes take more than words to explain.",
+    text: "Some moments are difficult to put into sentences. But even through complicated moments, there are things about you that remain worth appreciating. Your presence has its own significance.",
+  },
+  {
+    month: "MONTH 07",
+    title: "Love Me Not",
+    artist: "Ravyn Lenae",
+    line: "A reminder that understanding matters as much as affection.",
+    text: "You deserve to be heard, understood and appreciated. I want to become better at expressing things properly and understanding you without letting misunderstandings speak for me.",
+  },
+  {
+    month: "MONTH 08",
+    title: "West Coast",
+    artist: "Lana Del Rey",
+    line: "For someone with a presence that stays memorable.",
+    text: "There's something distinctive about you. The way you carry yourself, your expressions and the little details of your personality. You have a presence that is difficult to describe but easy to remember.",
+  },
+  {
+    month: "MONTH 09",
+    title: "Cinnamon Girl",
+    artist: "Lana Del Rey",
+    line: "Some favourites become even more meaningful when associated with someone.",
+    text: "Your favourite song deserves its own special place here. And so do you. I hope you always know that you're worthy of appreciation, kindness, happiness and all the good things life has to offer.",
+  }
+];
+
+// CREATE SONG CARDS
+
+const grid = document.getElementById("songGrid");
+
+songs.forEach((song, index) => {
+  const card = document.createElement("div");
+  card.className = "song-card";
+
+  card.innerHTML = `
+    <div class="song-number">${song.month}</div>
+    <h3>${song.title}</h3>
+    <div class="artist">${song.artist}</div>
+    <p>${song.line}</p>
+    <span class="open-text">OPEN DEDICATION ↗</span>
+  `;
+
+  card.addEventListener("click", () => openSong(index));
+
+  grid.appendChild(card);
+});
+
+// OPEN SONG DETAILS
+
+function openSong(index) {
+  const song = songs[index];
+
+  document.getElementById("modalMonth").textContent = song.month;
+  document.getElementById("modalTitle").textContent = song.title;
+  document.getElementById("modalArtist").textContent = song.artist;
+  document.getElementById("modalLine").textContent = song.line;
+  document.getElementById("modalText").textContent = song.text;
+
+  document.getElementById("modalLink").href =
+    "https://open.spotify.com/search/" +
+    encodeURIComponent(song.title + " " + song.artist);
+
+  document.getElementById("songModal").classList.add("active");
+}
+
+function closeModal() {
+  document.getElementById("songModal").classList.remove("active");
+}
+
+document.getElementById("songModal").addEventListener("click", e => {
+  if (e.target.id === "songModal") closeModal();
+});
+
+// NAVIGATION
+
+function goTo(id) {
+  document.getElementById(id).scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+// SCROLL ANIMATIONS
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".fade").forEach(el => {
+  observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>
+
